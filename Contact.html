@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>Document</title>
+    <style>
+          body{
+             font-family: 'Poppins', sans-serif;
+        }
+         .navbar {
+  background: #6a1b9a;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+
+}
+
+.logo {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.nav-left {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.nav-item {
+  position: relative;
+  cursor: pointer;
+  margin-left: 50px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  color: #333;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-width: 160px;
+  display: none;
+  z-index: 100;
+}
+.nav-item a{
+  color:rgb(205, 191, 191) ;
+  font-weight: bold;
+  text-decoration: none;
+}
+.nav-item .active {
+  text-decoration: underline;
+  color: white;
+}
+.nav-item:hover .dropdown {
+  display: block;
+}
+
+.dropdown li {
+  padding: 10px 20px;
+  white-space: nowrap;
+}
+
+.dropdown li:hover {
+  background-color: #eee;
+}
+.nav-icons{
+  font-size: 2em;
+  color: #4caf50;
+  cursor: pointer;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+.user-icon {
+  font-size: 2em;
+  color: #4caf50;
+  cursor: pointer;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+.login-page {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.login-page.active {
+  display: flex;
+}
+
+.login-box {
+ background-image: url('images/loginbg.webp');
+  padding: 30px;
+  border-radius: 12px;
+  width: 700px;
+  height: 500px;
+  text-align: center;
+  position: relative;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.login-box label {
+  display: block;
+  margin: 10px 0;
+  font-size: 0.9em;
+}
+
+.create-btn {
+  background: #4caf50;
+  color: white;
+  padding: 10px;
+  border: none;
+  box-shadow: 0 2px 2px 0 grey;
+  border-radius: 6px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.google-btn {
+  background: #4285f4;
+  color: white;
+  box-shadow: 0 2px 2px 0 grey;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.2em;
+  cursor: pointer;
+}
+
+        .promo-banner {
+            background: url('images/b62cd5225851605.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg') center/cover no-repeat;
+            color: white;
+            padding: 60px 30px;
+            
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner-content {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .text-area h1 {
+            width: 1000px;
+            margin-top: 300px;
+            font-size: 50px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+
+    .search-bar {
+            display: flex;
+            gap: 0.5rem;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 2rem;
+            border: 2px solid black;
+            background: white;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.5rem;
+            border:none;
+          }
+
+        .search-bar button {
+            padding: 0.5rem 1rem;
+            background: #03c048;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+     
+        /* Responsive */
+        @media (max-width: 768px) {
+        .banner-content {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        }
+        .contact-section {
+  padding: 60px 30px;
+  background: #f5f5f5;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+}
+
+.contact-header h2 {
+  font-size: 2em;
+  color: #2e1c39;
+  margin-bottom: 10px;
+}
+
+.contact-header p {
+  font-size: 1.1em;
+  color: #555;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+.contact-box {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px grey;
+  max-width: 300px;
+}
+
+.contact-box .icon {
+  font-size: 2em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.contact-box h4 {
+  margin: 0;
+  font-size: 1.2em;
+  color: #333;
+}
+
+.contact-box p {
+  margin: 8px 0;
+  color: #3f3e3e;
+}
+
+.contact-box a {
+  color: #0c0c0c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-box a:hover {
+  text-decoration: underline;
+}
+.contact-form-section {
+  padding: 60px 30px;
+  background: #f9f9f9;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+}
+
+.form-header h2 {
+  font-size: 2em;
+  color: #6a1b9a;
+  margin-bottom: 10px;
+}
+
+.form-header p {
+  font-size: 1.1em;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-row input {
+  flex: 1;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 6px;
+  box-shadow: 0 10px 5px grey;
+  background-color: rgb(12, 247, 228);
+  border: 1px solid #ccc;
+  font-size: 1em;
+  width: 100%;
+}
+
+.contact-form button {
+  background-color: #3bcd40;
+  box-shadow: 0 10px 5px grey;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 200px;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #43a047;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
+.faq-accordion {
+  color: rgb(14, 14, 14);
+  padding: 60px 30px;
+  max-width: 800px;
+  margin: auto;
+  border-radius: 12px;
+}
+
+.faq-accordion h2 {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.faq-accordion p {
+  text-align: center;
+  font-size: 1.1em;
+  margin-bottom: 40px;
+  color: #101010;
+}
+
+.faq-item {
+  margin-bottom: 20px;
+}
+
+.faq-question {
+  width: 100%;
+  background: #7b1fa2;
+  color: white;
+  border: none;
+  padding: 15px 20px;
+  font-size: 1.1em;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-answer {
+  display: none;
+  padding: 15px 20px;
+  background: #7b1fa2;
+  border-radius: 0 0 8px 8px;
+  margin-top: -10px;
+  text-align: left;
+}
+
+.faq-answer p {
+  margin: 0;
+  color: #fff;
+}
+
+.faq-question.active + .faq-answer {
+  display: block;
+}
+.support-section {
+  background: linear-gradient(to right, #6a1b9a, #8e24aa);
+  color: white;
+  padding: 60px 30px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.support-icon i{
+    color: rgb(86, 228, 15);
+   
+  font-size: 2.5em;
+  margin-bottom: 20px;
+}
+
+.support-content h2 {
+  font-size: 2em;
+  margin-bottom: 15px;
+}
+
+.support-message {
+  font-size: 1.1em;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+
+.support-highlights {
+ 
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.highlight-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 1.1em;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.highlight-list li {
+
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.highlight-list i{
+    color: #03c048;
+}
+.help-prompt {
+  color: rgb(12, 12, 12);
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 12px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.help-prompt h3 {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+}
+
+.help-button {
+  background-color: white;
+  color: #0f0e0f;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 2px 2px 0 grey;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.help-button:hover {
+  background-color: #f0f0f0;
+}
+    .footer {
+  background-color: #6a1b9a;
+  color: #fff;
+  padding: 40px 20px;
+ margin-top: 50px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.footer-column h4 {
+  margin-bottom: 15px;
+  font-size: 1.1em;
+  border-bottom: 2px solid #fff;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+  color: #ffd54f;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+   border-bottom: 1px solid #fff;
+  padding-top: 20px;
+}
+
+.footer p {
+  text-align: center;
+}
+
+.social-icons a {
+  color:rgb(40, 39, 39);
+  background-color: white;
+  font-size: 30px;
+  border-radius: 2px;
+  margin-right: 20px;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+    </style>
+</head>
+<body>
+   <nav class="navbar">
+    <div class="nav-left">
+      <span class="logo">Thememarket</span>
+        <div class="nav-item">
+          <a href="Home.html">Home</a>
+        </div>
+        <div class="nav-item">
+          <a href="Themes.html">Themes</a>
+          <ul class="dropdown">
+            <li>Business Themes</li>
+            <li>Portfolio Themes</li>
+            <li>Blog Themes</li>
+            <li>E-Commerce Themes</li>
+          </ul>
+        </div>
+        <div class="nav-item">
+          <a href="Templates.html">Templates</a>
+          <ul class="dropdown">
+            <li>HTML Templates</li>
+            <li>Landing Page Templates</li>
+            <li>UI Kits</li>
+          </ul>
+        </div>
+        <div class="nav-item">
+          <a href="Aboutus.html">About Us</a>
+        </div>
+        <div class="nav-item">
+          <a class="active" href="Contact.html">Contact</a></div>
+        </div>
+        <div class="nav-icons">
+            <span class="icon user" onclick="toggleLogin()"><i class="bi bi-person-circle"></i></span>
+            <a style="color: #00c821;" href="Cart.html"><span class="icon cart"><i class="bi bi-cart3"></i></span></a>
+        </div>
+    
+  </nav>
+
+<!-- Login Modal -->
+<div id="login-page" class="login-page">
+  <div class="login-box">
+    <h2>Sign In</h2>
+    <input type="text" placeholder="Full Name" />
+    <input type="email" placeholder="Email" />
+    <label>
+      <input type="checkbox" />
+      I understood the terms & policy
+    </label>
+    <button class="create-btn">Create Account</button>
+    <p>--------------or--------------</p>
+    <button class="google-btn">Sign in with Google</button>
+    <p>Already have an account? <a href="#">Log in</a></p>
+    <span class="close-btn" onclick="toggleLogin()">✖</span>
+  </div>
+</div>
+    <section class="promo-banner">
+        <div class="banner-content">
+            <div class="text-area">
+                <h1>We'd Love to Hear From You</h1>
+                <div class="search-bar">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search for WordPress, E commerce..." />
+                    <button>Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="contact-section">
+  <div class="contact-header">
+    <h2>Get In Touch</h2>
+    <p>Have questions or need assistance? We're here to help. Reach out to us through any of the following channels.</p>
+  </div>
+
+  <div class="contact-methods">
+    <div class="contact-box">
+      <span class="icon"><i class="bi bi-envelope-fill"></i></span>
+      <h4>Email Us</h4>
+      <p>Our team is here to help</p>
+      <a href="mailto:support@marketplace.com">support@marketplace.com</a>
+    </div>
+
+    <div class="contact-box">
+      <span class="icon"><i class="bi bi-telephone-fill"></i></span>
+      <h4>Call Us</h4>
+      <p>Mon–Fri from 9am to 6pm</p>
+      <a href="tel:+15551234567">+1 (555) 123-4567</a>
+    </div>
+
+    <div class="contact-box">
+      <span class="icon"><i class="bi bi-chat-left-text"></i></span>
+      <h4>Live Chat</h4>
+      <p>Get instant support</p>
+      <span>Average response: 2 minutes</span>
+    </div>
+  </div>
+</section>
+<section class="contact-form-section">
+  <div class="form-header">
+    <h2>Send Us a Message</h2>
+    <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+  </div>
+
+  <form class="contact-form">
+    <div class="form-row">
+      <input type="text" placeholder="First Name" required />
+      <input type="text" placeholder="Last Name" required />
+    </div>
+    <input type="email" placeholder="Email Address" required />
+    <textarea placeholder="Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+<section class="faq-accordion">
+  <h2>Frequently Asked Questions</h2>
+  <p>Quick answers to common questions</p>
+
+  <div class="faq-item">
+    <button class="faq-question">What are your support hours? <span>▼</span></button>
+    <div class="faq-answer">
+      <p>Our support team is available Monday through Friday, 9:00 AM to 6:00 PM EST. We also monitor emails on weekends and will respond as soon as possible.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">How quickly will I get a response? <span>▼</span></button>
+    <div class="faq-answer">
+      <p>Response times vary by department: Sales inquiries within 2 hours, Support tickets within 4 hours, and General inquiries within 24 hours during business days.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">Do you offer phone support? <span>▼</span></button>
+    <div class="faq-answer">
+      <p>Yes! Phone support is available for Business plan subscribers. All other customers can reach us via email, live chat, or contact form.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">Can I schedule a demo or consultation? <span>▼</span></button>
+    <div class="faq-answer">
+      <p>Absolutely! Contact our sales team at <a href="mailto:sales@marketplace.com">sales@marketplace.com</a> to schedule a personalized demo or consultation session.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">Where is your company located? <span>▼</span></button>
+    <div class="faq-answer">
+      <p>Our headquarters is located in San Francisco, CA, but we have a global remote team serving customers in over 150 countries.</p>
+    </div>
+  </div>
+</section>
+<section class="help-prompt">
+  <h3>Still have questions?</h3>
+  <a href="#" class="help-button">Visit Help Center</a>
+</section>
+<section class="support-section">
+  <div class="support-content">
+    <div class="support-icon"><i class="bi bi-check-circle"></i></div>
+    <h2>We're Here to Help</h2>
+    <p class="support-message">
+      Our dedicated support team is committed to providing you with the best experience. Whether you need technical assistance, have sales questions, or just want to say hello, we're always happy to hear from you.
+    </p>
+
+    <section class="support-highlights">
+  <ul class="highlight-list">
+    <li><i class="bi bi-check-circle"></i> 24-hour response time</li>
+    <li><i class="bi bi-check-circle"></i> Expert support team</li>
+    <li><i class="bi bi-check-circle"></i> Multiple contact options</li>
+  </ul>
+</section>
+
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h4>Thememarket</h4>
+      <ul>
+        <li><a href="#">All Items</a></li>
+        <li><a href="#">WordPress Themes</a></li>
+        <li><a href="#">HTML Templates</a></li>
+        <li><a href="#">UI Templates</a></li>
+        <li><a href="#">Plugins</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">Forums</a></li>
+        <li><a href="#">Contact Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">License Agreement</a></li>
+      </ul>
+       <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+        </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    
+  </div>
+  <p>© 2025 ThemeMarket. All rights reserved.</p>
+</footer>
+<script>
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('active');
+      const answer = btn.nextElementSibling;
+      answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+ 
+
+  function toggleLogin() {
+    document.getElementById('login-page').classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+      body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f9f9f9;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.centered-box {
+  background: white;
+  border:2px solid black;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.centered-box h1{
+  color: #f3f3f3;
+  background-color: rgb(26, 26, 79);
+}
+    /* Loader */
+#loading-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: white;
+}
+
+.loader {
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #007bff;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Confirmation Page */
+#confirmation-page {
+  padding: 40px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.confirmation-box {
+  background: #f9f9f9;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.success-icon {
+  font-size: 50px;
+  color: #28a745;
+  margin-bottom: 10px;
+}
+
+.payment-details ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.payment-details li {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.home-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loader"></div>
+</div>
+
+<!-- Confirmation Page -->
+ <div class="centered-box">
+<div id="confirmation-page" style="display: none;">
+  <div class="confirmation-box">
+    <div class="success-icon">✔</div>
+    <h2>Payment Successful</h2>
+    <p>You have successfully paid <strong>US$ 191.00</strong></p>
+
+    <div class="payment-details">
+      <h3>Payment Details</h3>
+      <ul>
+        <li><strong>Transaction ID:</strong> 356144228732</li>
+        <li><strong>Date:</strong> 21 May 2025</li>
+        <li><strong>Type of Transaction:</strong> Credit Card</li>
+        <li><strong>Amount:</strong> US$ 191.00</li>
+        <li><strong>Tax%:</strong> $90</li>
+        <li><strong>Status:</strong> Success</li>
+      </ul>
+    </div>
+
+    <a href="Home.html"><button class="home-btn">Back to Home</button></a>
+  </div>
+</div>
+</div>
+<script>
+  // Simulate loading for 2 seconds
+  setTimeout(() => {
+    document.getElementById("loading-screen").style.display = "none";
+    document.getElementById("confirmation-page").style.display = "block";
+  }, 2000);
+</script>
+</body>
+</html>
